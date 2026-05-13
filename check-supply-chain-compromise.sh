@@ -1,5 +1,5 @@
 #!/bin/bash
-# check-npm-compromise.sh
+# check-supply-chain-compromise.sh
 # Scans for known-compromised packages from the Mini Shai-Hulud supply chain
 # campaign (TeamPCP, May 2026). Checks global npm, project lockfiles/manifests,
 # npm cache, persistence artefacts, and C2 indicators.
@@ -28,16 +28,16 @@
 #   GHSA-g7cv-rxg3-hmpx | CVE-2026-45321 | Socket | Wiz | Snyk | StepSecurity
 #
 # Usage:
-#   ./check-npm-compromise.sh                           # scans current directory
-#   ./check-npm-compromise.sh ~/projects                # scans a specific directory
-#   ./check-npm-compromise.sh ~ /Volumes/SSD/code       # scans multiple directories in one run
-#   ./check-npm-compromise.sh ~ /opt/services/ --fix    # scan + auto-fix LOW-risk hits
-#   ./check-npm-compromise.sh --ioc-only                # only check IoC indicators
+#   ./check-supply-chain-compromise.sh                           # scans current directory
+#   ./check-supply-chain-compromise.sh ~/projects                # scans a specific directory
+#   ./check-supply-chain-compromise.sh ~ /Volumes/SSD/code       # scans multiple directories in one run
+#   ./check-supply-chain-compromise.sh ~ /opt/services/ --fix    # scan + auto-fix LOW-risk hits
+#   ./check-supply-chain-compromise.sh --ioc-only                # only check IoC indicators
 #
 # When running with sudo, use "$HOME" instead of ~ to ensure your home directory
 # is used rather than root's (/var/root). The script handles bare ~ automatically
 # via $SUDO_USER, but explicit $HOME is clearest:
-#   sudo ./check-npm-compromise.sh "$HOME" /opt/services/ --fix 2>/dev/null
+#   sudo ./check-supply-chain-compromise.sh "$HOME" /opt/services/ --fix 2>/dev/null
 
 set -euo pipefail
 
