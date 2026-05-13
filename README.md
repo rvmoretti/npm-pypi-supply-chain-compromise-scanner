@@ -5,7 +5,7 @@ A bash script to detect and clean up known-compromised packages from the **Mini 
 ```bash
 git clone https://github.com/rvmoretti/npm-pypi-supply-chain-compromise-scanner
 cd npm-pypi-supply-chain-compromise-scanner
-chmod +x check-npm-compromise.sh
+chmod +x check-supply-chain-compromise.sh
 ```
 
 ---
@@ -115,26 +115,26 @@ No external dependencies. The script only reads files and never executes npm scr
 
 ```bash
 # Make executable
-chmod +x check-npm-compromise.sh
+chmod +x check-supply-chain-compromise.sh
 
 # Scan your home directory (covers all projects, dotfiles, npm cache, shell history)
-./check-npm-compromise.sh "$HOME"
+./check-supply-chain-compromise.sh "$HOME"
 
 # Scan multiple locations in one run
-./check-npm-compromise.sh "$HOME" /your_project_path
+./check-supply-chain-compromise.sh "$HOME" /your_project_path
 
 # Scan + automatically clean up LOW-risk hits
-./check-npm-compromise.sh "$HOME" /your_project_path --fix
+./check-supply-chain-compromise.sh "$HOME" /your_project_path --fix
 
 # IoC artefacts only (skip package version scanning)
-./check-npm-compromise.sh --ioc-only
+./check-supply-chain-compromise.sh --ioc-only
 
 # Run with sudo for full filesystem access (recommended on macOS to avoid
 # "Operation not permitted" errors on protected directories)
-sudo ./check-npm-compromise.sh "$HOME" /your_project_path 2>/dev/null
+sudo ./check-supply-chain-compromise.sh "$HOME" /your_project_path 2>/dev/null
 
 # With --fix and sudo
-sudo ./check-npm-compromise.sh "$HOME" /your_project_path --fix 2>/dev/null
+sudo ./check-supply-chain-compromise.sh "$HOME" /your_project_path --fix 2>/dev/null
 ```
 
 > **Important — use `"$HOME"` instead of `~` when running with sudo.** On macOS, `sudo` resolves `~` to `/var/root` (root's home) rather than your own home directory. The script handles bare `~` automatically via `$SUDO_USER`, but using `"$HOME"` explicitly is cleaner and avoids any ambiguity.
@@ -162,13 +162,13 @@ The script is written in bash and uses Unix tools, so it does not run natively o
 
 3. Run the script as normal, pointing it at your Windows home directory via the WSL mount:
    ```bash
-   chmod +x check-npm-compromise.sh
-   ./check-npm-compromise.sh /mnt/c/Users/YourName
+   chmod +x check-supply-chain-compromise.sh
+   ./check-supply-chain-compromise.sh /mnt/c/Users/YourName
    ```
 
 4. If your projects live on a different drive (e.g. `D:`), it's mounted at `/mnt/d/`:
    ```bash
-   ./check-npm-compromise.sh /mnt/c/Users/YourName /mnt/d/projects
+   ./check-supply-chain-compromise.sh /mnt/c/Users/YourName /mnt/d/projects
    ```
 
 > **Note:** The launchd plist checks (macOS-specific) are automatically skipped on Linux/WSL. The systemd unit checks will run but are unlikely to find anything in a standard WSL environment. Everything else — lockfile scanning, IoC file detection, npm cache, shell history — works normally.
